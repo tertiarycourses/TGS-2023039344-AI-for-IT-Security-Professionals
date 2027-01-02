@@ -16,6 +16,7 @@ function menu(){
 function openCase(i){
  if(i>=13)expanded[lessons[i-13].u.i-1]=true;id=i;if(i<12)expanded[Number(i>=10)]=true;menu();const version=++epoch,root=$('#stage')
  root.getAnimations().forEach(a=>{a.cancel();a.play()})
+ if(i===10||i===11){root.innerHTML='<h1>Red team × Blue team</h1><p>Use the desktop app to run Qwen. Open the guide for the coding project and recorded evidence.</p><a href="../lab02/#case'+(i-9)+'">Open live Lab 02 →</a>';return}
  if(i===12)return game()
  if(i>=13)return workshop(i,lessons[i-13])
  let [title,story,sample,key,rule,bad,good,why,ask,sink]=cases[i],base='',built=i<10,verified=false

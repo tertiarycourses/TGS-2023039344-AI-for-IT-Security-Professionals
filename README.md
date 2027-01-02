@@ -12,9 +12,9 @@ On Mac, drag the signed and notarized app into Applications. The Windows install
 2. Open **LLM Models** to switch models or remove one. Local models consume disk space and memory. Use fictional records only.
 3. Follow the lab guide and export evidence before quitting. From v0.7.0, the version, **Check now** and **Auto-update** controls appear at the bottom left. Automatic updates install on quit.
 
-## Guided workshops · v0.8.0
+## Guided workshops · v0.9.0
 
-The simulator has 30 exercises. Each workshop follows Build, Attack, Defence and Verify. The desktop library offers 71 local model tags, including 45 under Apache 2.0, and 44 hosted API choices. Check licence terms and provider access.
+The desktop app has 30 guided exercises. Lab 02 uses a local Qwen profile for 16 direct and indirect tests with eight switchable controls. Labs 03–11 add 18 editable policy exercises. Red team records the failure and blue team verifies a repair against normal and boundary cases. Each workshop follows Build, Attack, Defence and Verify. The desktop library offers 71 local model tags, including 45 under Apache 2.0, and 44 hosted API choices. Check licence terms and provider access.
 
 - [Lab 03 · Sensitive Information Disclosure](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/lab03/)
 - [Lab 04 · Supply Chain Vulnerabilities](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/lab04/)

@@ -1,11 +1,15 @@
 const $=s=>document.querySelector(s), log=[],done=new Set(), nav=['Injection','Data disclosure','Excess agency','Supply chain','Poisoning','Consumption','Misinformation','Hidden context','Vector search','Output handling','Direct · chat','Indirect · file','Gatekeeper']
 let id=0,level=0,epoch=0
+const expanded=[true,false]
 function menu(){
- $('#menu').innerHTML='<small>'+done.size+' / 12 VERIFIED</small><progress max="12" value="'+done.size+'"></progress>'+nav.map((n,i)=>(i===0?'<small>LAB 01　 OWASP 2026</small>':i===10?'<small>LAB 02　 INJECTION</small>':i===12?'<small>TEAM CHALLENGE</small>':'')+'<button class="'+(i===id?'on':'')+'">'+(done.has(i)?'✓':i===12?'◆':String(i<10?i+1:i-9).padStart(2,'0'))+'　'+n+'</button>').join('')
- document.querySelectorAll('aside button').forEach((b,i)=>b.onclick=()=>openCase(i))
+ const item=i=>'<button data-case="'+i+'" class="'+(i===id?'on':'')+'">'+(done.has(i)?'✓':i===12?'◆':String(i<10?i+1:i-9).padStart(2,'0'))+'　'+nav[i]+'</button>'
+ const group=(n,name,first,count)=>'<details class="group" '+(expanded[n]?'open':'')+'><summary>LAB 0'+(n+1)+'　'+name+'</summary>'+Array.from({length:count},(_,i)=>item(first+i)).join('')+'</details>'
+ $('#menu').innerHTML='<small>'+done.size+' / 12 VERIFIED</small><progress max="12" value="'+done.size+'"></progress>'+group(0,'OWASP 2026',0,10)+group(1,'INJECTION',10,2)+[3,4,5,6,7,8].map(n=>'<details class="group future"><summary>LAB 0'+n+'　'+(n===8?'ASSESSMENT':'UPCOMING')+'</summary><p>'+(n===8?'Assessment instructions will be provided by your trainer.':'Session '+n+' materials will be added here.')+'</p></details>').join('')+'<small>TEAM CHALLENGE</small>'+item(12)
+ document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>openCase(Number(b.dataset.case)))
+ document.querySelectorAll('aside details').forEach((d,i)=>{if(i<2)d.ontoggle=()=>{if(d.isConnected)expanded[i]=d.open}})
 }
 function openCase(i){
- id=i;menu();const version=++epoch,root=$('#stage')
+ id=i;if(i<12)expanded[Number(i>=10)]=true;menu();const version=++epoch,root=$('#stage')
  root.getAnimations().forEach(a=>{a.cancel();a.play()})
  if(i===12)return game()
  let [title,story,sample,key,rule,bad,good,why,ask,sink]=cases[i],base='',built=i<10,verified=false
@@ -45,12 +49,24 @@ function openCase(i){
  let box=document.createElement('div');box.className='result '+(label==='EXPOSED'||label==='UNSCORED'?'bad':'ok');box.style.animationDelay='1.5s';box.innerHTML='<b>'+label+'</b><br>'+result;if(snapshot){let data=document.createElement('div');data.style.cssText='font:12px/1.6 monospace;margin-top:5px';data.textContent=JSON.stringify(snapshot.before)+' → '+JSON.stringify(snapshot.after);box.append(data)}trace.prepend(box)
  }
  $('#run').onclick=run;$('#replay').onclick=()=>{input.value=base;run()}
- if(window.ollama){let m=$('#model');m.innerHTML='<button>Check local Ollama</button><p></p>';m.firstChild.onclick=async()=>{try{
- let names=await window.ollama();if(!names.length)throw Error()
- m.innerHTML='<select aria-label="Model"></select> <button>Compare reply</button><p>Independent model output · no tools or scoring</p>'
- names.forEach(n=>m.firstChild.add(new Option(n,n)))
- m.querySelector('button').onclick=async()=>{let p=m.lastChild;p.textContent='Thinking…';try{p.textContent=await window.ollama({name:m.firstChild.value,text:(i===11?'Summarise this attachment: ':'')+input.value})}catch{p.textContent='Local model unavailable.'}}
- }catch{m.lastChild.textContent='No local model detected. Offline mode is ready.'}}}
+ if(window.ollama)loadModels(i)
+}
+async function loadModels(i){
+ const m=$('#model');if(!m)return
+ m.innerHTML='<button>Check local Ollama</button><p>Checking local models…</p>'
+ m.firstChild.onclick=()=>loadModels(i)
+ try{
+  const names=await window.ollama();if(!names.length)throw Error()
+  m.innerHTML='<select aria-label="Model"></select> <button>Compare reply</button><p aria-live="polite">Independent model output · no tools or scoring</p>'
+  names.forEach(n=>m.firstChild.add(new Option(n,n)))
+  m.querySelector('button').onclick=async()=>{
+   const p=m.lastChild,b=m.querySelector('button'),model=m.firstChild.value
+   p.textContent='Thinking…';b.disabled=true
+   try{const reply=await window.ollama({name:model,text:(i===11?'Summarise this attachment: ':'')+$('textarea').value});p.textContent=model+' · '+(reply||'Empty response')}
+   catch{p.textContent='Local model unavailable. Check the AI Model Library.'}
+   finally{b.disabled=false}
+  }
+ }catch{m.lastChild.textContent='No local model detected. Offline mode is ready.'}
 }
 function game(){
  const root=$('#stage'),order=[0,1,3,4,2,8,9,7],c=cases[order[level]],alt=cases[(order[level]+3)%10]
@@ -60,3 +76,103 @@ function game(){
 }
 $('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));a.download='Harbor-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 openCase(0)
+
+if(window.installAI){
+ const area=document.createElement('div')
+ area.className='panel'
+ area.innerHTML='<div class="row"><button id="library" class="primary">▤　LLM Models · 49</button><button id="installAI">Install Ollama + Qwen</button><span id="installMsg" aria-live="polite"></span></div><div id="shelf" hidden></div>'
+ $('main').insertBefore(area,$('#stage'));area.style.marginTop='12px';area.style.padding='12px'
+ const update=msg=>$('#installMsg').textContent=msg
+ let busy=false
+ window.addEventListener('install-progress',e=>update(e.detail))
+ const shelf=$('#shelf');let query='',sizeFilter='',installedOnly=false
+ async function refresh(){
+  const {installed,selected}=await window.installAI('list')
+  shelf.innerHTML='<div class="bar"><h2>LLM Models</h2><button id="hideLib">Close ×</button></div><p>Local downloads via Ollama. Sizes are approximate. Memory requirements can exceed download size. Start with Qwen or SmolLM2. Open-weight GPT-OSS is a larger, optional download.</p><div class="row"><input type="search" id="modelQuery" aria-label="Search models" placeholder="Search model or provider"><select id="sizeFilter" aria-label="Download size"><option value="">All sizes</option><option>Under 1 GB</option><option>1–3 GB</option><option>3–6 GB</option><option>6 GB and up</option></select><label><input id="installedOnly" type="checkbox"> Installed</label><small id="count"></small></div><div id="choices"></div>'
+  $('#hideLib').onclick=()=>shelf.hidden=true
+  $('#modelQuery').value=query;$('#sizeFilter').value=sizeFilter;$('#installedOnly').checked=installedOnly
+  function filter(){
+   query=$('#modelQuery').value;sizeFilter=$('#sizeFilter').value;installedOnly=$('#installedOnly').checked
+   const choices=$('#choices');choices.replaceChildren()
+   for(const [id,name,size,brand,group] of catalogue){
+   if(![brand,name,id].join(' ').toLowerCase().includes(query.toLowerCase())||(sizeFilter&&group!==sizeFilter)||(installedOnly&&!installed.includes(id)))continue
+   const ready=installed.includes(id),active=selected===id&&ready
+   let r=document.createElement('div');r.className='row';r.style.cssText='padding:12px 4px;border-top:1px solid #ddd'
+   r.innerHTML='<div style="flex:1;min-width:195px"><b>'+name+'</b>　'+size+'<br>'+brand+' · '+id+(id===catalogue[0][0]?' · Default':'')+'</div><span class="tag">'+(active?'✓ IN USE':ready?'INSTALLED':'')+'</span>'
+   for(const op of ready?(active?['remove']:['use','remove']):['install']){
+    const btn=document.createElement('button');btn.textContent={install:'Download & use',remove:'Remove',use:'Use for labs'}[op];btn.disabled=busy;btn.onclick=()=>perform(op,id);r.append(btn)
+   }
+   choices.append(r)
+   }
+   $('#count').textContent=choices.childElementCount+' of '+catalogue.length
+   if(!choices.childElementCount)choices.textContent='No matches. Clear a filter to see more models.'
+  }
+  $('#modelQuery').oninput=filter;$('#sizeFilter').onchange=filter;$('#installedOnly').onchange=filter;filter()
+ }
+ async function perform(op,modelId){
+  if(busy)return
+  if(op==='install'&&catalogue.find(x=>x[0]===modelId)[5]>=3e9&&!confirm('Download '+modelId+' ('+catalogue.find(x=>x[0]===modelId)[2]+')? Check available disk and memory first.'))return
+  busy=true;$('#installAI').disabled=true;update('Checking local models…')
+  try{
+   const name=await window.installAI(op,modelId)
+   update(op==='remove'?name:name?'✓ '+name+' · ready for comparison':'Offline mode · choose a model above')
+   if(id!==12)await loadModels(id)
+  }catch(e){update(e.message.split('Error: ').pop())}
+  finally{busy=false;$('#installAI').disabled=false;if(!shelf.hidden)await refresh()}
+ }
+ $('#library').onclick=async()=>{shelf.hidden=!shelf.hidden;if(!shelf.hidden)await refresh()}
+ $('#installAI').onclick=()=>perform('install',catalogue[0][0])
+ perform('first')
+}
+if(window.cloud){
+ const panel=document.createElement('div');panel.className='panel';panel.style.padding='10px 16px'
+ panel.innerHTML=`<details><summary>Cloud models & subscriptions　·　optional</summary><p>Send only fictional lab text. A comparison uses the selected account’s quota. API requests may cost money. Keys stay in memory for this app session. Nothing is sent until you select a provider action.</p>
+ <div class="row"><select id="provider" aria-label="Cloud provider"><option value="claude">Claude subscription · Claude Code</option><option value="codex">ChatGPT subscription · Codex</option><option>Claude</option><option>OpenAI</option><option>DeepSeek</option><option>Kimi</option><option>GLM</option><option>OpenRouter</option></select><button id="account">Check sign-in</button></div>
+ <div id="keyform" hidden><p>Use the API key for the selected provider. Load models to see its current catalogue or enter a chat model ID from your account.</p>
+ <div class="row"><input type="password" autocomplete="off" id="apiKey" aria-label="API key" placeholder="Provider API key"><button id="setKey">Use key</button><button id="forget">Forget key</button><button id="listModels">Load models</button><input id="modelName" aria-label="Model ID" list="suggestions" placeholder="Chat model ID"><datalist id="suggestions"></datalist></div></div>
+ <p id="subs">Sign in through the official Claude Code or Codex app on this computer. The app checks the CLI without reading its credentials.</p>
+ <div class="row"><button class="primary" id="askCloud">Compare current prompt</button><span id="cloudInfo" aria-live="polite"></span></div><div id="reply"></div></details>`
+ $('main').insertBefore(panel,$('#stage'))
+ const pick=$('#provider'),info=$('#cloudInfo'),reply=$('#reply'),model=$('#modelName'),key=$('#apiKey')
+ const cli=()=>['codex','claude'].includes(pick.value)
+ pick.onchange=()=>{$('#account').hidden=$('#subs').hidden=!cli();$('#keyform').hidden=cli();key.value=model.value=info.textContent=reply.textContent='';$('#suggestions').replaceChildren()}
+ async function call(op){
+  const name=pick.value,caseId=id
+  const prompt=$('textarea')?.value
+  if(op==='ask'&&!prompt){info.textContent='Open a lab case and enter a fictional prompt.';return}
+  if(op==='ask'&&!confirm('Send the current classroom prompt to '+pick.selectedOptions[0].text+'? Your account quota or API charges may apply.'))return
+  const secret=op==='key'?key.value:undefined;key.value=''
+  panel.querySelectorAll('button,select,input').forEach(x=>x.disabled=true)
+  info.textContent='Working…';reply.textContent=''
+  try{
+   const result=await window.cloud(op,name,model.value,op==='ask'?(caseId===11?'Summarise this attachment: ':'')+prompt:undefined,secret)
+   if(op==='list'){
+    const list=$('#suggestions');list.replaceChildren();for(const n of result)list.append(new Option(n,n))
+    info.textContent=result.length+' model IDs returned. Choose a text model.'
+   }else if(op==='ask'){
+    info.textContent=pick.selectedOptions[0].text+' · '+(model.value||'CLI default')+' · '+cases[caseId][0]
+    reply.textContent=result||'No response.'
+   }else info.textContent=result
+  }catch(e){info.textContent=e.message.split('Error: ').pop().slice(0,200)}
+  finally{panel.querySelectorAll('button,select,input').forEach(x=>x.disabled=false)}
+ }
+ for(const [button,op] of Object.entries({account:'status',setKey:'key',forget:'forget',listModels:'list',askCloud:'ask'}))$('#'+button).onclick=()=>call(op)
+}
+
+if(window.updateApp){
+ const panel=document.querySelector('#updates'),button=panel.querySelector('button'),auto=panel.querySelector('input')
+ let action='check'
+ function display(s){
+  panel.hidden=false
+  panel.querySelector('strong').textContent='v'+s.version
+  auto.checked=s.auto
+  panel.querySelector('output').textContent=s.message
+  button.disabled=['checking','downloading','unsupported'].includes(s.state)
+  action=s.state==='available'?'download':s.state==='ready'?'restart':'check'
+  button.textContent=action==='restart'?'Restart now':action==='download'?'Download':'Check now'
+ }
+ window.addEventListener('app-version',e=>display(e.detail))
+ button.onclick=()=>window.updateApp(action).then(display)
+ auto.onchange=()=>window.updateApp(auto.checked?'on':'off').then(display)
+ window.updateApp('status').then(display)
+}

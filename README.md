@@ -2,6 +2,16 @@
 
 **LahLah AISecurity workshops** · [Lab 01 – OWASP Top 10](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/lab01/) · [Lab 02 – Prompt injection](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/lab02/) · [Open the simulator](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/sim/)
 
+## [LahLah AISecurity lab centre](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/)
+
+[**Download for Mac · DMG**](https://github.com/tertiarycourses/TGS-2023039344-AI-Security-Professional/releases/latest/download/LahLah-AISecurity-Mac.dmg)　 [**Download for Windows x64 · EXE**](https://github.com/tertiarycourses/TGS-2023039344-AI-Security-Professional/releases/latest/download/LahLah-AISecurity-Windows.exe)
+
+On Mac, drag the signed and notarized app into Applications. The Windows installer is unsigned. Use the browser simulator if your organisation restricts installation.
+
+1. Open the app and allow the official Ollama setup if prompted. Qwen2.5 0.5B downloads automatically on first use.
+2. Open **LLM Models** to switch models or remove one. Local models consume disk space and memory. Use fictional records only.
+3. Follow the lab guide and export evidence before quitting. From v0.7.0, the version, **Check now** and **Auto-update** controls appear at the bottom left. Automatic updates install on quit.
+
 Four days of attacking and defending a fictitious Singapore financial-planning firm, Tidewren Wealth Planners, with AI on both sides: AI agents that automate attacks, and AI that helps you administer, troubleshoot, monitor and investigate.
 
 | Course detail | Information |

@@ -12,7 +12,11 @@ On Mac, drag the signed and notarized app into Applications. The Windows install
 2. Open **LLM Models** to switch models or remove one. Local models consume disk space and memory. Use fictional records only.
 3. Follow the lab guide and export evidence before quitting. From v0.7.0, the version, **Check now** and **Auto-update** controls appear at the bottom left. Automatic updates install on quit.
 
-## Guided workshops · v0.9.0
+## Guided workshops · v0.9.1
+
+Follow the animated red team and blue team in the desktop app. Read the evidence panel to see when the input reaches the model and which value changes. Compare the challenged request with an ordinary request after applying a defence.
+
+In the course portal, open **AI Security Professional • Master 8.2** in PowerPoint Slide Show. Slide 8 opens the course map. Slide 34 opens the ten OWASP cases. Slides 70–86 explain prompt injection, and slides 111–118 cover the eight defences. Use the separate lesson links in the portal for the recordings.
 
 The desktop app has 30 guided exercises. Lab 02 uses a local Qwen profile for 16 direct and indirect tests with eight switchable controls. Labs 03–11 add 18 editable policy exercises. Red team records the failure and blue team verifies a repair against normal and boundary cases. Each workshop follows Build, Attack, Defence and Verify. The desktop library offers 71 local model tags, including 45 under Apache 2.0, and 44 hosted API choices. Check licence terms and provider access.
 
@@ -144,7 +148,7 @@ Day 1 also has a 20-minute mini activity: build Tidewren Wealth Planners with Me
 
 A static site in [`docs/`](docs/) published on GitHub Pages. Claude Haiku 5.5 is the default model; GPT-6.2 Sol, MiniMax M3.1 Flash and Gemini 4 Hydrogen also work with your own training key; Demo mode runs scripted agents with no key and no API calls. Every lab page animates its flow: the attacker, AI, code and human lanes, the defence gates and, for agent labs, the agent loop with its PreToolUse gate. The [red vs blue page](https://tertiarycourses.github.io/TGS-2023039344-AI-for-IT-Security-Professionals/redblue.html) runs one attack-and-defend game per topic, with an optional human-approval step. The [AI attack and counter-attack page](https://tertiarycourses.github.io/TGS-2023039344-AI-for-IT-Security-Professionals/aisim.html) replays four realistic incidents minute by minute: a live system map, the attacker's and the defenders' AI actions, the telemetry each step leaves, and the human gates. Keys stay in your browser tab (session storage) and go only to the provider you pick. Use a key with a low spend limit, never a production key. Brute force, DDoS, recon and exfiltration are deterministic simulations on fictional data; nothing is sent anywhere except the model call.
 
-## Courseware in this repository
+## Earlier course materials in this repository (v7.2)
 
 - [Trainer slides (PPTX)](courseware/WSQ%20-%20Master%20Trainer%20Slides%20-%20TGS-2023039344%20-%20AI%20for%20IT%20Security%20Professionals-v72.pptx) and [learner slides (PDF)](courseware/WSQ%20-%20Master%20Trainer%20Slides%20-%20TGS-2023039344%20-%20AI%20for%20IT%20Security%20Professionals-v72.pdf), 710 slides
 - [Learner Guide (PDF)](courseware/Learner%20Guide%20-%20TGS-2023039344%20-%20AI%20for%20IT%20Security%20Professionals-v72.pdf), [DOCX](courseware/Learner%20Guide%20-%20TGS-2023039344%20-%20AI%20for%20IT%20Security%20Professionals-v72.docx) and [Markdown](courseware/Learner%20Guide%20-%20TGS-2023039344%20-%20AI%20for%20IT%20Security%20Professionals-v72.md)

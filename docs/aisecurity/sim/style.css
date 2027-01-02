@@ -11,3 +11,17 @@ aside:has(#updates:not([hidden])) #menu{flex:1;min-height:0;overflow-y:auto;over
 #updates label{display:flex;align-items:center;gap:5px;cursor:pointer;margin-top:5px}
 #updates input{accent-color:#b64918;width:15px;height:15px;margin:0}
 #updates output{display:block;line-height:1.35;margin-top:4px;color:#435755}
+
+.walk .node{border:1px solid #555;border-radius:16px;padding:9px 4px;background:#333337;color:#eee;transition:background .4s,transform .4s}
+.walk .node.here{background:#a43d10;color:white;transform:translateY(-3px)}
+.walk .node.finished{background:#216a58;color:white}
+.walk .node i{display:block;font:700 17px/30px system-ui;margin:0 auto 5px;height:32px;width:32px;border-radius:50%;background:#0003;color:white}
+.exercise select{display:block;width:100%;margin:6px 0 12px}
+.exercise #state{color:#8d370f;background:#fff3e9;padding:10px;border-radius:10px}
+.exercise code{font:12px/1.4 monospace;overflow-wrap:anywhere;display:block;margin-top:5px}
+.exercise .result{animation:rise .3s both;animation-delay:0s!important}
+.exercise h2{min-height:42px}
+#remotePick{max-width:100%}
+#menu .group summary{font-size:12px;letter-spacing:.7px}
+@media(max-width:680px){.walk .node{font-size:10px}.walk{gap:4px}}
+@media(prefers-reduced-motion:reduce){.walk .node,.exercise .result{transition:none;animation:none}}

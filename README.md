@@ -1,5 +1,7 @@
 # AI for IT Security Professionals
 
+**LahLah AISecurity workshops** · [Lab 01 – OWASP Top 10](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/lab01/) · [Lab 02 – Prompt injection](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/lab02/) · [Open the simulator](https://tertiarycourses.github.io/TGS-2023039344-AI-Security-Professional/aisecurity/sim/)
+
 Four days of attacking and defending a fictitious Singapore financial-planning firm, Tidewren Wealth Planners, with AI on both sides: AI agents that automate attacks, and AI that helps you administer, troubleshoot, monitor and investigate.
 
 | Course detail | Information |
